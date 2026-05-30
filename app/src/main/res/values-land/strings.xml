@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fab_content_description">Open a new calculation.</string>
+    <string name="popup_input_hint">Calculation Name</string>
 </resources>

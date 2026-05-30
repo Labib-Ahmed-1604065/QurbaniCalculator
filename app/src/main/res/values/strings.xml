@@ -44,4 +44,7 @@
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
     <string name="fab_content_description">Open a new calculation.</string>
+    <!-- Popup strings -->
+    <string name="popup_header">Type Calculation Name</string>
+    <string name="popup_input_hint">Calculation Name</string>
 </resources>
