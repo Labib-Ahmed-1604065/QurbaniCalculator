@@ -1,7 +1,7 @@
 package ahmed.labib.qurbanicalculator
 
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
+//import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -14,11 +14,12 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
 import ahmed.labib.qurbanicalculator.databinding.ActivityMainBinding
-import androidx.fragment.app.DialogFragment
-import android.view.LayoutInflater
+//import androidx.fragment.app.DialogFragment
+//import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+//import androidx.fragment.app.Fragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -49,8 +50,13 @@ class MainActivity : AppCompatActivity() {
         val popUpFragment = findViewById<FrameLayout>(R.id.popup_framelayout)
 
         binding.fab.setOnClickListener {
-            val popupDialog = PopupDialogFragment()
-            popupDialog.show(supportFragmentManager, "popupDialog")
+            /*val popupDialog = PopupDialogFragment()
+            popupDialog.show(supportFragmentManager, "popupDialog")*/
+            /*supportFragmentManager.beginTransaction()
+                .replace(R.id.main, AddToListFragment())
+                .addToBackStack(null)
+                .commit()*/
+            AddToListFragment().show(supportFragmentManager, "AddToList")
         }
     }
 
@@ -77,6 +83,7 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
+/*
 class PopupDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -85,4 +92,4 @@ class PopupDialogFragment : DialogFragment() {
     ): View? {
         return inflater.inflate(R.layout.fragment_add_to_list, container, false)
     }
-}
+}*/

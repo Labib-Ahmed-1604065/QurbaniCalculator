@@ -1,32 +1,35 @@
 package ahmed.labib.qurbanicalculator
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
+import androidx.fragment.app.DialogFragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+//import android.widget.TextView
 
-// TODO: Rename parameter arguments, choose names that match
+// to_do? Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+//private const val ARG_PARAM1 = "param1"
+//private const val ARG_PARAM2 = "param2"
 
 /**
- * A simple [Fragment] subclass.
- * Use the [AddToListFragment.newInstance] factory method to
+ * A simple [DialogFragment] subclass.
+ * Use the AddToListFragment.newInstance factory method to //DialogFragment doesn't have newInstance
  * create an instance of this fragment.
  */
-class AddToListFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+class AddToListFragment : DialogFragment() {
+    // TO_DO: Rename and change types of parameters
+    //private var param1: String? = null
+    //private var param2: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        arguments?.let {
+        /*arguments?.let {
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
-        }
+        }*/
     }
 
     override fun onCreateView(
@@ -34,10 +37,24 @@ class AddToListFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_add_to_list, container, false)
+        val inflatedView=inflater.inflate(R.layout.fragment_add_to_list, container, false)
+        //val header=view?.findViewById<TextView>(R.id.popup_header)
+        val textInput=view?.findViewById<EditText>(R.id.popup_input)
+        val listInputName:String=textInput?.text.toString().trim()
+        val okButton=view?.findViewById<Button>(R.id.popup_submit_button)
+        val cancelButton=view?.findViewById<Button>(R.id.popup_cancel_button)
+        okButton?.setOnClickListener {  }
+        cancelButton?.setOnClickListener {  }
+
+        return inflatedView
     }
 
-    companion object {
+    override fun onStart() {
+        super.onStart()
+        dialog?.setCanceledOnTouchOutside(true)
+    }
+
+    /*companion object {
         /**
          * Use this factory method to create a new instance of
          * this fragment using the provided parameters.
@@ -46,7 +63,7 @@ class AddToListFragment : Fragment() {
          * @param param2 Parameter 2.
          * @return A new instance of fragment AddToListFragment.
          */
-        // TODO: Rename and change types and number of parameters
+        // TO_DO: Rename and change types and number of parameters
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
             AddToListFragment().apply {
@@ -55,5 +72,5 @@ class AddToListFragment : Fragment() {
                     putString(ARG_PARAM2, param2)
                 }
             }
-    }
+    }*/
 }
