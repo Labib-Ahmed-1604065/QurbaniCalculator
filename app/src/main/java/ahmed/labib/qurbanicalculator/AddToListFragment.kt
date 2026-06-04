@@ -1,12 +1,16 @@
 package ahmed.labib.qurbanicalculator
 
 import android.os.Bundle
-import androidx.fragment.app.DialogFragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import androidx.fragment.app.DialogFragment
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.FirebaseFirestore
+
 //import android.widget.TextView
 
 // to_do? Rename parameter arguments, choose names that match
@@ -38,13 +42,24 @@ class AddToListFragment : DialogFragment() {
     ): View? {
         // Inflate the layout for this fragment
         val inflatedView=inflater.inflate(R.layout.fragment_add_to_list, container, false)
-        //val header=view?.findViewById<TextView>(R.id.popup_header)
-        val textInput=view?.findViewById<EditText>(R.id.popup_input)
-        val listInputName:String=textInput?.text.toString().trim()
-        val okButton=view?.findViewById<Button>(R.id.popup_submit_button)
-        val cancelButton=view?.findViewById<Button>(R.id.popup_cancel_button)
-        okButton?.setOnClickListener {  }
-        cancelButton?.setOnClickListener {  }
+        val textInput=inflatedView.findViewById<EditText>(R.id.popup_input)
+        val okButton=inflatedView.findViewById<Button>(R.id.popup_submit_button)
+        val cancelButton=inflatedView.findViewById<Button>(R.id.popup_cancel_button)
+        okButton.setOnClickListener {
+            val listInputName:String=textInput.text.toString().trim()
+            val timestamp = Timestamp.now()
+            val db = FirebaseFirestore.getInstance()
+            val data=hashMapOf(
+                "Calculation Name" to listInputName,
+                "Date" to timestamp,
+            )
+            db.collection("list_of_calculations")
+                .add(data)
+                .addOnSuccessListener { Log.v("popup", "data sent") }
+                .addOnFailureListener { error-> Log.v("popup", error.message.toString()) }
+            dialog?.dismiss()
+        }
+        cancelButton.setOnClickListener { dialog?.dismiss() }
 
         return inflatedView
     }

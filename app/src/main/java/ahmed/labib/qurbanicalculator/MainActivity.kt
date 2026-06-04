@@ -1,5 +1,5 @@
 package ahmed.labib.qurbanicalculator
-//blank
+
 import android.os.Bundle
 //import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
@@ -47,7 +47,7 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
 
-        val popUpFragment = findViewById<FrameLayout>(R.id.popup_framelayout)
+        //val popUpFragment = findViewById<FrameLayout>(R.id.popup_framelayout)
 
         binding.fab.setOnClickListener {
             /*val popupDialog = PopupDialogFragment()
